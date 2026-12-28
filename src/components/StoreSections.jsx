@@ -13,7 +13,7 @@ export function StoryBanner() {
 
 export function PromiseStrip() {
   const promises = [['leaf', 'Thoughtfully crafted', 'Considered ingredients'], ['box', 'Beautifully wrapped', 'A gift in every detail'], ['truck', 'Delivered with care', 'Across Nigeria'], ['headphones', 'Here to help', 'Personal fragrance advice']]
-  return <section className="grid grid-cols-2 gap-5 border-y border-[#641B2D] bg-[#390B18] px-[7vw] py-7 text-[#E8D6C5] md:grid-cols-4 md:gap-4 md:py-8">{promises.map(([icon, heading, caption], index) => <div key={heading} className={`flex items-center gap-3 ${index > 0 ? 'md:border-l md:border-[#641B2D] md:pl-5' : ''}`}><Icon name={icon}/><span className="flex flex-col gap-1"><b className="font-serif text-sm">{heading}</b><small className="text-[8px] text-[#B98578]">{caption}</small></span></div>)}</section>
+  return <section className="grid grid-cols-2 gap-5 border-y border-[#641B2D] bg-[#390B18] px-[7vw] py-7 text-[#E8D6C5] md:grid-cols-4 md:gap-4 md:py-8">{promises.map(([icon, heading, caption], index) => <div key={heading} className={`flex items-center gap-3 ${index > 0 ? 'md:border-l md:border-[#641B2D] md:pl-5' : ''}`}><Icon name={icon} className="h-6 w-6 shrink-0 md:h-7 md:w-7"/><span className="flex flex-col gap-1"><b className="font-serif text-sm">{heading}</b><small className="text-[8px] text-[#B98578]">{caption}</small></span></div>)}</section>
 }
 
 const reviews = [

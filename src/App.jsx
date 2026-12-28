@@ -14,7 +14,6 @@ import Journal from './pages/Journal'
 import OurStory from './pages/OurStory'
 import ProductDetail from './pages/ProductDetail'
 import Shop from './pages/Shop'
-import './index.css'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -23,13 +22,13 @@ function ScrollToTop() {
 }
 
 function NotFound() {
-  return <main className="inner-page not-found"><span className="eyebrow">A NOTE FROM THE HOUSE</span><h1>This page wandered <em>off.</em></h1><p>Let’s find you something lovely.</p><Link className="button button-dark" to="/">Back to home <span>↗</span></Link></main>
+  return <main className="grid min-h-[70vh] content-center justify-items-start gap-5 px-[7vw] py-16 text-[#E8D6C5]"><span className="text-[9px] uppercase tracking-[0.28em] text-[#B98578]">A NOTE FROM THE HOUSE</span><h1 className="font-serif text-5xl">This page wandered <em>off.</em></h1><p>Let’s find you something lovely.</p><Link className="inline-flex items-center gap-3 bg-[#641B2D] px-5 py-3 text-xs text-[#E8D6C5]" to="/">Back to home <span>↗</span></Link></main>
 }
 
 function AdminRoute() {
   const { isSignedIn, loading } = useAdminAuth()
   const location = useLocation()
-  if (loading) return <main className="inner-page grid min-h-[60vh] place-items-center text-[#B98578]">Checking admin session…</main>
+  if (loading) return <main className="grid min-h-[60vh] place-items-center bg-[#120D0E] text-[#B98578]">Checking admin session…</main>
   return isSignedIn ? <Admin/> : <Navigate to="/admin/sign-in" replace state={{ from: location.pathname }}/>
 }
 

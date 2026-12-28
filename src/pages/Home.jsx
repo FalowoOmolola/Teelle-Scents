@@ -84,10 +84,10 @@ export default function Home() {
       </div>
 
       <section className="pointer-events-none relative z-[2] min-h-[100svh] px-[5vw] pb-24 pt-12 md:flex md:items-center md:pt-16">
-        <div ref={heroVisualRef} aria-hidden="true" className="home-hero-target pointer-events-none absolute bottom-[8%] left-[12vw] h-[38svh] w-[76vw] sm:bottom-[14%] sm:left-[30vw] sm:top-auto sm:right-auto sm:h-[29svh] sm:w-[42vw] md:bottom-auto md:left-auto md:right-[13vw] md:top-[8%] md:h-[56vh] md:w-[38vw]"/>
-        <div className="home-hero-copy pointer-events-auto relative z-[2] w-full max-w-[680px] md:w-[58%]">
-          <h1 className="font-serif text-[clamp(2.8rem,5.1vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-[#E8D6C5]">Sculpting <em className="text-[#E8D6C5]">Dreams in a</em><br/>Bottle Elysian Scents’ Art<br/>of Perfumery</h1>
-          <p className="mt-5 max-w-[570px] text-[13px] leading-6 text-[#B98578]">Uncover the secrets of our timeless designs; where the exquisite marriage of form and fragrance elevates each bottle into a work of art.</p>
+        <div ref={heroVisualRef} aria-hidden="true" className="pointer-events-none absolute bottom-[8%] left-[12vw] h-[38svh] w-[76vw] max-[499px]:bottom-[28%] max-[499px]:left-[8vw] max-[499px]:h-[42svh] max-[499px]:w-[84vw] min-[500px]:max-[767px]:bottom-auto min-[500px]:max-[767px]:left-auto min-[500px]:max-[767px]:right-[3vw] min-[500px]:max-[767px]:top-[-10%] min-[500px]:max-[767px]:h-[50vh] min-[500px]:max-[767px]:w-[40vw] md:bottom-auto md:left-auto md:right-[13vw] md:top-[8%] md:h-[56vh] md:w-[38vw]"/>
+        <div className="pointer-events-auto relative z-[2] w-full max-w-[680px] min-[500px]:max-[767px]:w-[56%] min-[500px]:max-[767px]:max-w-none min-[500px]:max-[767px]:pr-2 md:w-[58%]">
+          <h1 className="font-serif text-[clamp(2.8rem,5.1vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-[#E8D6C5] max-[767px]:text-[clamp(2rem,6vw,2.45rem)] max-[767px]:leading-[.98]">Sculpting <em className="text-[#E8D6C5]">Dreams in a</em><br/><span className="max-[767px]:hidden">Bottle Elysian Scents’ Art</span><span className="hidden max-[767px]:inline">Bottle Elysian<br/>Scents’ Art</span><br/>of Perfumery</h1>
+          <p className="mt-5 max-w-[570px] text-[13px] leading-6 text-[#B98578] max-[767px]:text-[12px] max-[767px]:leading-[1.55]">Uncover the secrets of our timeless designs; where the exquisite marriage of form and fragrance elevates each bottle into a work of art.</p>
           <Link className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#390B18] py-1.5 pl-1.5 pr-5 text-[11px] text-[#E8D6C5] ring-1 ring-[#641B2D]/40 transition hover:ring-[#B98578]/60" to="/shop"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#B98578] text-lg text-[#120D0E]">→</span>View All Products</Link>
         </div>
         <aside className="pointer-events-none absolute right-[4vw] top-[31%] z-[2] hidden w-[118px] space-y-4 md:block">
@@ -99,25 +99,24 @@ export default function Home() {
         <a className="pointer-events-auto absolute bottom-[14%] left-[54%] z-[2] hidden -translate-x-1/2 items-center gap-3 rounded-full border border-[#641B2D]/40 bg-[#390B18]/90 px-5 py-2 text-[9px] text-[#E8D6C5] transition hover:border-[#B98578]/60 md:inline-flex" href="#about"><span className="text-[#B98578]">←</span>Explore Luxury<span className="text-[#B98578]">→</span></a>
       </section>
 
-      <section id="about" aria-label="Notes from nature" className="home-notes pointer-events-none relative z-[2] flex min-h-[100svh] items-start px-[8vw] pb-[35svh] pt-16 md:items-center md:pb-24">
-        <div ref={ingredientVisualRef} aria-hidden="true" className="home-notes-visual pointer-events-none absolute bottom-[5%] left-[5vw] h-[28svh] w-[90vw] rounded-[1.5rem] border border-[#B98578]/35 bg-[radial-gradient(ellipse_at_50%_55%,rgba(185,133,120,0.1),transparent_70%)] md:bottom-auto md:left-[5vw] md:top-[17%] md:h-[66vh] md:w-[42vw]"/>
-        <div className="home-notes-copy pointer-events-auto w-full max-w-[500px] md:ml-auto md:w-[43%]">
-          <span className="text-[9px] uppercase tracking-[0.28em] text-[#B98578]">02 · Notes from nature</span>
-          <h2 className="mt-5 font-serif text-[clamp(2.7rem,5vw,4.8rem)] leading-[0.94] tracking-[-0.04em] text-[#E8D6C5]">Ingredients with<br/><em className="text-[#B98578]">a point of view.</em></h2>
-          <p className="mt-6 max-w-[420px] text-sm leading-7 text-[#B98578]">Citrus gives way to soft petals and the quiet warmth of vanilla. Each note has room to breathe, creating a fragrance with depth and an easy, natural finish.</p>
-          <div className="mt-7 grid max-w-[340px] grid-cols-3 border-y border-[#B98578]/25 py-4 text-[8px] uppercase tracking-[0.16em] text-[#E8D6C5]"><span>Citrus peel</span><span>Soft petals</span><span>Vanilla</span></div>
-        </div>
-        <span className="absolute bottom-7 right-[7vw] text-[8px] tracking-[0.22em] text-[#B98578]">02 / NOTES IN BLOOM</span>
-      </section>
-
-      <section aria-label="The fragrance story" className="home-story pointer-events-none relative z-[2] flex min-h-[100svh] flex-col-reverse justify-center gap-6 px-[7vw] py-12 md:flex-row md:items-center md:justify-between md:gap-8 md:py-16">
-        <div className="pointer-events-auto relative z-10 w-full max-w-[510px] md:w-[41%]">
-          <span className="text-[9px] uppercase tracking-[0.28em] text-[#B98578]">03 · The fragrance story</span>
-          <h2 className="mt-5 font-serif text-[clamp(2.8rem,5.2vw,5rem)] leading-[0.94] tracking-[-0.04em] text-[#E8D6C5]">A memory, made<br/><em className="text-[#B98578]">wearable.</em></h2>
+      <section id="about" aria-label="Notes from nature" className="pointer-events-none relative z-[2] flex min-h-[100svh] items-start px-[8vw] pb-[35svh] pt-16 min-[500px]:max-[767px]:items-center min-[500px]:max-[767px]:pb-24 md:items-center md:pb-24">
+        <div ref={ingredientVisualRef} aria-hidden="true" className="pointer-events-none absolute bottom-[5%] left-[5vw] h-[28svh] w-[90vw] rounded-[1.5rem] border border-[#B98578]/35 bg-[radial-gradient(ellipse_at_50%_55%,rgba(185,133,120,0.1),transparent_70%)] min-[500px]:max-[767px]:bottom-auto min-[500px]:max-[767px]:left-[6vw] min-[500px]:max-[767px]:top-[17%] min-[500px]:max-[767px]:h-[60vh] min-[500px]:max-[767px]:w-[42vw] md:bottom-auto md:left-[5vw] md:top-[17%] md:h-[66vh] md:w-[42vw]"/>
+        <div className="pointer-events-auto relative z-10 w-full max-w-[500px] min-[500px]:max-[767px]:ml-auto min-[500px]:max-[767px]:w-[43%] min-[500px]:max-[767px]:max-w-none md:ml-auto md:w-[43%]">
+          <span className="text-[9px] uppercase tracking-[0.28em] text-[#B98578]">The fragrance story</span>
+          <h2 className="mt-5 font-serif text-[clamp(2.5rem,4.8vw,4.4rem)] leading-[0.94] tracking-[-0.04em] text-[#E8D6C5]">A memory, made<br/><em className="text-[#B98578]">wearable.</em></h2>
           <p className="mt-6 max-w-[430px] text-sm leading-7 text-[#B98578]">Every fragrance opens with a first impression, then unfolds into something closer and more personal. Amber, woods, and delicate florals make a story that changes as it settles.</p>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[8px] uppercase tracking-[0.18em] text-[#E8D6C5]"><span>Top · bright</span><span>Heart · intimate</span><span>Base · lasting</span></div>
         </div>
-        <div className="home-story-visual pointer-events-none relative h-[25svh] w-full max-w-[1100px] md:h-[62vh] md:w-[52vw]">
+      </section>
+
+      <section aria-label="The fragrance story" className="pointer-events-none relative z-[2] flex min-h-[100svh] flex-col-reverse justify-center gap-6 px-[7vw] py-12 min-[500px]:max-[767px]:flex-row min-[500px]:max-[767px]:items-center min-[500px]:max-[767px]:justify-between min-[500px]:max-[767px]:gap-4 min-[500px]:max-[767px]:px-[3vw] md:flex-row md:items-center md:justify-between md:gap-8 md:py-16">
+        <div className="pointer-events-auto relative z-10 w-full max-w-[510px] min-[500px]:max-[767px]:w-[43%] min-[500px]:max-[767px]:max-w-none md:w-[41%]">
+          <span className="text-[9px] uppercase tracking-[0.28em] text-[#B98578]">Notes from nature</span>
+          <h2 className="mt-5 font-serif text-[clamp(2.7rem,5vw,4.8rem)] leading-[0.94] tracking-[-0.04em] text-[#E8D6C5]">Ingredients with<br/><em className="text-[#B98578]">a point of view.</em></h2>
+          <p className="mt-6 max-w-[430px] text-sm leading-7 text-[#B98578]">Citrus gives way to soft petals and the quiet warmth of vanilla. Each note has room to breathe, creating a fragrance with depth and an easy, natural finish.</p>
+          <div className="mt-7 grid max-w-[340px] grid-cols-3 border-y border-[#B98578]/25 py-4 text-[8px] uppercase tracking-[0.16em] text-[#E8D6C5]"><span>Citrus peel</span><span>Soft petals</span><span>Vanilla</span></div>
+        </div>
+        <div className="pointer-events-none relative h-[25svh] w-full max-w-[1100px] min-[500px]:max-[767px]:h-[54vh] min-[500px]:max-[767px]:w-[48vw] min-[500px]:max-[767px]:max-w-none md:h-[62vh] md:w-[52vw]">
           <div ref={fragranceVisualRef} className="absolute left-[24%] top-[5%] z-0 grid h-[90%] w-[52%] place-items-center overflow-hidden border border-[#B98578]/50 bg-transparent">
           </div>
           <img src="/images/hero-flowers.jpg" alt="Fragrance flowers and ingredients" className="absolute left-[4%] top-[37%] z-10 h-[42%] w-[25%] border-[7px] border-[#390B18] object-cover shadow-2xl md:left-[4%] md:top-[37%] md:h-[42%] md:w-[25%]" loading="lazy"/>
