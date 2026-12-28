@@ -14,9 +14,7 @@ import Journal from './pages/Journal'
 import OurStory from './pages/OurStory'
 import ProductDetail from './pages/ProductDetail'
 import Shop from './pages/Shop'
-import './App.css'
-import './theme.css'
-import './brand.css'
+import './index.css'
 
 function ScrollToTop() {
   const { pathname } = useLocation()

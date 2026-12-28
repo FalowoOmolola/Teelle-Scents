@@ -3,11 +3,17 @@ import { Link } from 'react-router-dom'
 import Icon from './Icon'
 
 export function StoryBanner() {
-  return <section className="story-banner"><div className="story-photo"/><div className="story-overlay"/><div className="story-copy"><span className="eyebrow">FEEL THE LUXURY</span><h2>Let your scent<br/>tell your <em>story.</em></h2><p>A beautiful fragrance is a memory<br/>you can carry with you.</p><Link to="/story" className="button button-light">Discover our story <Icon name="arrow"/></Link></div><div className="story-caption">A STUDY IN SOFTNESS <span>—</span> LAGOS, NIGERIA</div></section>
+  return <section className="relative flex min-h-[370px] items-center overflow-hidden bg-[#390B18] px-[8vw] text-[#E8D6C5] md:min-h-[460px]">
+    <img className="absolute inset-0 h-full w-full object-cover opacity-50" src="/images/hero-soft.jpg" alt="Soft perfume and flower still life"/>
+    <div className="absolute inset-0 bg-gradient-to-r from-[#120D0E]/95 via-[#390B18]/70 to-transparent"/>
+    <div className="relative max-w-md"><span className="text-[8px] uppercase tracking-[0.25em] text-[#B98578]">FEEL THE LUXURY</span><h2 className="mt-4 font-serif text-5xl leading-[.95]">Let your scent<br/>tell your <em className="text-[#B98578]">story.</em></h2><p className="mt-4 text-sm leading-6 text-[#E8D6C5]">A beautiful fragrance is a memory<br/>you can carry with you.</p><Link to="/story" className="mt-6 inline-flex items-center gap-3 bg-[#E8D6C5] px-5 py-3 text-xs text-[#120D0E]">Discover our story <Icon name="arrow"/></Link></div>
+    <div className="absolute bottom-6 right-[7vw] text-[8px] tracking-[0.15em] text-[#E8D6C5]/70">A STUDY IN SOFTNESS <span className="mx-2 text-[#B98578]">—</span> LAGOS, NIGERIA</div>
+  </section>
 }
 
 export function PromiseStrip() {
-  return <section className="promise-strip"><div><Icon name="leaf"/><span><b>Thoughtfully crafted</b><small>Considered ingredients</small></span></div><i/><div><Icon name="box"/><span><b>Beautifully wrapped</b><small>A gift in every detail</small></span></div><i/><div><Icon name="truck"/><span><b>Delivered with care</b><small>Across Nigeria</small></span></div><i/><div><Icon name="headphones"/><span><b>Here to help</b><small>Personal fragrance advice</small></span></div></section>
+  const promises = [['leaf', 'Thoughtfully crafted', 'Considered ingredients'], ['box', 'Beautifully wrapped', 'A gift in every detail'], ['truck', 'Delivered with care', 'Across Nigeria'], ['headphones', 'Here to help', 'Personal fragrance advice']]
+  return <section className="grid grid-cols-2 gap-5 border-y border-[#641B2D] bg-[#390B18] px-[7vw] py-7 text-[#E8D6C5] md:grid-cols-4 md:gap-4 md:py-8">{promises.map(([icon, heading, caption], index) => <div key={heading} className={`flex items-center gap-3 ${index > 0 ? 'md:border-l md:border-[#641B2D] md:pl-5' : ''}`}><Icon name={icon}/><span className="flex flex-col gap-1"><b className="font-serif text-sm">{heading}</b><small className="text-[8px] text-[#B98578]">{caption}</small></span></div>)}</section>
 }
 
 const reviews = [
@@ -18,29 +24,14 @@ const reviews = [
 
 export function Testimonial() {
   const [active, setActive] = useState(0)
-
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const timer = window.setInterval(() => setActive((current) => (current + 1) % reviews.length), 5200)
     return () => window.clearInterval(timer)
   }, [])
 
-  return <section className="testimonial">
-    <div className="testimonial-flower flower-left" aria-hidden="true">✳</div>
-    <div className="testimonial-content w-[min(82vw,640px)]">
-      <span className="eyebrow">NOTES FROM OUR COMMUNITY</span>
-      <h2>Loved by fragrance lovers</h2>
-      <div className="stars" aria-label="Five stars">★★★★★</div>
-      <div className="overflow-hidden" aria-live="polite">
-        <div className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none" style={{ transform: `translateX(-${active * 100}%)` }}>
-          {reviews.map((review, index) => <div className="min-w-full" key={review.name} aria-hidden={active !== index}>
-            <blockquote>{review.quote}</blockquote>
-            <p className="reviewer">{review.name} <span>·</span> {review.place}</p>
-          </div>)}
-        </div>
-      </div>
-      <div className="mt-[18px] flex justify-center gap-2">{reviews.map((review, index) => <button key={review.name} type="button" className={`h-2 w-2 rounded-full transition-colors ${active === index ? 'bg-[#B98578]' : 'bg-[#641B2D]'}`} aria-label={`Show review from ${review.name}`} aria-current={active === index ? 'true' : undefined} onClick={() => setActive(index)}/>)}</div>
-    </div>
-    <div className="testimonial-flower flower-right" aria-hidden="true">✳</div>
+  return <section className="relative grid min-h-[300px] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#390B18,#120D0E_70%)] px-5 py-16 text-center text-[#E8D6C5]">
+    <div className="pointer-events-none absolute -bottom-12 -left-1 text-[150px] text-[#641B2D]/50">✳</div><div className="pointer-events-none absolute -right-1 -top-12 text-[150px] text-[#641B2D]/50">✳</div>
+    <div className="relative w-[min(82vw,640px)]"><span className="text-[8px] uppercase tracking-[0.25em] text-[#B98578]">NOTES FROM OUR COMMUNITY</span><h2 className="mt-3 font-serif text-3xl">Loved by fragrance lovers</h2><div className="my-4 text-sm tracking-[4px] text-[#B98578]" aria-label="Five stars">★★★★★</div><div className="overflow-hidden" aria-live="polite"><div className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none" style={{ transform: `translateX(-${active * 100}%)` }}>{reviews.map((review, index) => <div className="min-w-full" key={review.name} aria-hidden={active !== index}><blockquote className="font-serif text-lg leading-relaxed">{review.quote}</blockquote><p className="mt-4 text-[8px] tracking-[0.15em] text-[#B98578]">{review.name} <span className="mx-1 text-[#E8D6C5]">·</span> {review.place}</p></div>)}</div></div><div className="mt-5 flex justify-center gap-2">{reviews.map((review, index) => <button key={review.name} type="button" className={`h-2 w-2 rounded-full transition-colors ${active === index ? 'bg-[#B98578]' : 'bg-[#641B2D]'}`} aria-label={`Show review from ${review.name}`} aria-current={active === index ? 'true' : undefined} onClick={() => setActive(index)}/>)}</div></div>
   </section>
 }
