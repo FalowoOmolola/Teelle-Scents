@@ -139,7 +139,7 @@ export default function Home() {
     </div>
 
     <PromiseStrip/><Testimonial/>
-    <section className="grid min-h-[42svh] place-items-center bg-[#120D0E] px-6 py-20 text-center md:min-h-[60svh] md:py-24">
+    <section className="grid min-h-[42svh] place-items-center border-t border-[#641B2D] bg-[#120D0E] px-6 py-20 text-center md:min-h-[60svh] md:py-24">
       <div><span className="text-[8px] uppercase tracking-[0.35em] text-[#B98578]">Teelle Scent House</span><div className="mx-auto my-5 grid h-16 w-16 place-items-center rounded-full border border-[#B98578] font-serif text-4xl text-[#E8D6C5]">T</div><h2 className="font-serif text-3xl tracking-[0.22em] text-[#E8D6C5]">TEELLE</h2><p className="mt-3 text-[8px] uppercase tracking-[0.34em] text-[#641B2D]">S C E N T · L A G O S</p></div>
     </section>
   </>
